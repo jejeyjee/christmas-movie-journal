@@ -138,7 +138,7 @@ function renderMovies(){
 
     const poster=document.createElement("div");
 
-if(day>=1 && day<=12){
+if(day>=1 && day<=17){
   poster.className="poster-placeholder poster-image";
 
   const img=document.createElement("img");
@@ -154,7 +154,14 @@ if(day>=1 && day<=12){
   9:"arthur-christmas.jpg",
   10:"while-you-were-sleeping.jpg",
   11:"the-nutcracker-and-the-four-realms.jpg",
-  12:"a-boy-called-christmas.jpg"
+  12:"a-boy-called-christmas.jpg",
+  13:"the-family-stone.jpg",
+  14:"how-the-grinch-stole-christmas.jpg",
+  15:"miracle-on-34th-street.jpg",
+  16:"the-chronicles-of-narnia.jpg",
+  17:"jingle-jangle.jpg"
+
+
 };
 
 img.src="./posters/"+posterFiles[day];
