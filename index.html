@@ -138,13 +138,21 @@ function renderMovies(){
 
     const poster=document.createElement("div");
 
-if(day===1 || day===2){
+if(day>=1 && day<=7){
   poster.className="poster-placeholder poster-image";
 
   const img=document.createElement("img");
-  img.src=day===1
-    ? "./posters/the-holiday.jpg"
-    : "./posters/the-polar-express.jpg";
+  const posterFiles={
+  1:"the-holiday.jpg",
+  2:"the-polar-express.jpg",
+  3:"serendipity.jpg",
+  4:"klaus.jpg",
+  5:"home-alone.jpg",
+  6:"little-women.jpg",
+  7:"the-santa-clause.jpg"
+};
+
+img.src="./posters/"+posterFiles[day];
 
   img.alt=movie+" movie poster";
   img.loading="lazy";
