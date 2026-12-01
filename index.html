@@ -138,7 +138,7 @@ function renderMovies(){
 
     const poster=document.createElement("div");
 
-if(day>=1 && day<=7){
+if(day>=1 && day<=12){
   poster.className="poster-placeholder poster-image";
 
   const img=document.createElement("img");
@@ -149,7 +149,12 @@ if(day>=1 && day<=7){
   4:"klaus.jpg",
   5:"home-alone.jpg",
   6:"little-women.jpg",
-  7:"the-santa-clause.jpg"
+  7:"the-santa-clause.jpg",
+  8:"last-christmas.jpg",
+  9:"arthur-christmas.jpg",
+  10:"while-you-were-sleeping.jpg",
+  11:"the-nutcracker-and-the-four-realms.jpg",
+  12:"a-boy-called-christmas.jpg"
 };
 
 img.src="./posters/"+posterFiles[day];
