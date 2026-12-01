@@ -2,107 +2,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Christmas Cinema Collection</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Christmas Cinema Collection 2026</title>
 
-    body {
-      margin: 0;
-      background: #f6f0e4;
-      color: #26382f;
-      font-family: Georgia, serif;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #18382f;
-      color: #fff8eb;
-      text-align: center;
-      padding: 65px 20px;
-      border-bottom: 5px solid #c7a568;
-    }
+body {
+  margin: 0;
+  background: #f6f0e4;
+  color: #26382f;
+  font-family: Georgia, serif;
+}
 
-    .eyebrow {
-      letter-spacing: 4px;
-      font: 11px Arial, sans-serif;
-    }
+header {
+  background: #18382f;
+  color: #fff8eb;
+  text-align: center;
+  padding: 65px 20px;
+  border-bottom: 5px solid #c7a56b;
+}
 
-    h1 {
-      font-size: clamp(38px, 8vw, 65px);
-      font-weight: normal;
-      line-height: 1.1;
-      margin: 25px 0;
-    }
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 4px;
+}
 
-    header p {
-      font: 12px Arial, sans-serif;
-      letter-spacing: 2px;
-    }
+h1 {
+  font-size: clamp(36px, 8vw, 60px);
+  font-weight: normal;
+  line-height: 1.1;
+  margin: 25px 0;
+}
 
-    main {
-      max-width: 850px;
-      margin: 55px auto;
-      padding: 0 20px;
-      text-align: center;
-    }
+header p {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
 
-    h2 {
-      font-size: 30px;
-      font-weight: normal;
-    }
+main {
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 0 18px;
+}
 
-    .intro {
-      line-height: 1.8;
-      color: #716b60;
-    }
+.intro {
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
 
-    .welcome {
-      border: 1px solid #d7c9ad;
-      padding: 35px 20px;
-      margin-top: 30px;
-      background: #fffaf0;
-    }
+.progress-box {
+  background: #fffaf0;
+  border: 1px solid #dfd4c1;
+  padding: 24px;
+  margin-bottom: 35px;
+  text-align: center;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      font: 10px Arial, sans-serif;
-      letter-spacing: 2px;
-      color: #817b70;
-    }
-  </style>
+.progress-track {
+  height: 10px;
+  background: #e6dece;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #587b60;
+  transition: width .3s;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: normal;
+  margin: 45px 0 25px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.movie-card {
+  background: #fffaf0;
+  border: 1px solid #dfd4c1;
+  padding: 18px;
+}
+
+.poster-placeholder {
+  background: #18382f;
+  color: #fff8eb;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 17px;
+}
+
+.poster-placeholder span {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  color: #d9c59c;
+}
+
+.poster-placeholder strong {
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.day {
+  color: #8a7759;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.movie-card h3 {
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.35;
+  margin: 8px 0;
+}
+
+.movie-card label {
+  display: block;
+  font: 12px Arial, sans-serif;
+  margin: 16px 0 7px;
+  color: #625e53;
+}
+
+.movie-card select,
+.movie-card textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d7cbb7;
+  background: #fffdf8;
+  color: #26382f;
+  font: 14px Georgia, serif;
+  border-radius: 0;
+}
+
+.movie-card textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.movie-card button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  background: #18382f;
+  color: white;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.movie-card button:active {
+  background: #587b60;
+}
+
+.saved {
+  color: #587b60;
+  font: 12px Arial, sans-serif;
+  margin-top: 10px;
+  min-height: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  color: #817b70;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 500px) {
+  header {
+    padding: 50px 15px;
+  }
+
+  main {
+    margin-top: 30px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="eyebrow">A LITTLE DECEMBER TRADITION</div>
+<header>
+  <div class="eyebrow">A LITTLE DECEMBER TRADITION</div>
+  <h1>The Christmas<br>Cinema Collection</h1>
+  <p>25 DAYS · 25 MOVIES · DECEMBER 2026</p>
+</header>
 
-    <h1>The Christmas<br>Cinema Collection</h1>
+<main>
 
-    <p>25 DAYS · 25 MOVIES · DECEMBER 2026</p>
-  </header>
-
-  <main>
+  <section class="intro">
     <h2>Welcome to my Christmas journal.</h2>
-
-    <p class="intro">
-      A little collection of Christmas movies,
-      personal reviews, favorite scenes,
-      and memories made throughout December.
+    <p>
+      A little collection of Christmas movies, personal reviews,
+      favorite scenes, and memories made throughout December.
     </p>
+  </section>
 
-    <div class="welcome">
-      <h2>Let the movie magic begin.</h2>
-      <p>December 1 — December 25, 2026</p>
-      <p>🎄 25 movies waiting to be discovered 🎬</p>
+  <section class="progress-box">
+    <h2>My December Movie Progress</h2>
+    <p id="progress-text">0 of 25 movies watched</p>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    THE CHRISTMAS CINEMA COLLECTION · 2026
-  </footer>
+  <h2 class="section-title">The Movie Collection</h2>
+
+  <section class="movie-grid" id="movie-grid"></section>
+
+</main>
+
+<footer>
+  THE CHRISTMAS CINEMA COLLECTION · 2026
+</footer>
+
+<script>
+const movies = [
+  "The Holiday",
+  "The Polar Express",
+  "Serendipity",
+  "Klaus",
+  "Home Alone",
+  "Little Women",
+  "The Santa Clause",
+  "Last Christmas",
+  "Arthur Christmas",
+  "While You Were Sleeping",
+  "The Nutcracker and the Four Realms",
+  "A Boy Called Christmas",
+  "The Family Stone",
+  "How the Grinch Stole Christmas",
+  "Miracle on 34th Street",
+  "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+  "Jingle Jangle: A Christmas Journey",
+  "The Nightmare Before Christmas",
+  "The Christmas Chronicles",
+  "White Christmas",
+  "Elf",
+  "A Christmas Carol",
+  "The Muppet Christmas Carol",
+  "Home Alone 2: Lost in New York",
+  "It's a Wonderful Life"
+];
+
+const grid = document.getElementById("movie-grid");
+
+function getReview(day) {
+  try {
+    return JSON.parse(localStorage.getItem("christmas-review-" + day)) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function renderMovies() {
+  grid.innerHTML = "";
+
+  movies.forEach((movie, index) => {
+    const day = index + 1;
+    const review = getReview(day);
+
+    const card = document.createElement("article");
+    card.className = "movie-card";
+
+    const poster = document.createElement("div");
+    poster.className = "poster-placeholder";
+
+    const posterLabel = document.createElement("span");
+    posterLabel.textContent = "DECEMBER " + String(day).padStart(2, "0");
+
+    const posterTitle = document.createElement("strong");
+    posterTitle.textContent = movie;
+
+    poster.append(posterLabel, posterTitle);
+
+    const dayLabel = document.createElement("div");
+    dayLabel.className = "day";
+    dayLabel.textContent = "DAY " + String(day).padStart(2, "0");
+
+    const heading = document.createElement("h3");
+    heading.textContent = movie;
+
+    const watchedLabel = document.createElement("label");
+    watchedLabel.textContent = "Viewing status";
+
+    const status = document.createElement("select");
+    status.id = "status-" + day;
+    status.innerHTML = `
+      <option value="not-watched">Not watched yet</option>
+      <option value="watched">Watched</option>
+    `;
+    status.value = review.status || "not-watched";
+
+    const ratingLabel = document.createElement("label");
+    ratingLabel.textContent = "My rating";
+
+    const rating = document.createElement("select");
+    rating.id = "rating-" + day;
+    rating.innerHTML = `
+      <option value="">Choose a rating</option>
+      <option value="1">★☆☆☆☆ - 1/5</option>
+      <option value="2">★★☆☆☆ - 2/5</option>
+      <option value="3">★★★☆☆ - 3/5</option>
+      <option value="4">★★★★☆ - 4/5</option>
+      <option value="5">★★★★★ - 5/5</option>
+    `;
+    rating.value = review.rating || "";
+
+    const reviewLabel = document.createElement("label");
+    reviewLabel.textContent = "My personal review";
+
+    const reviewInput = document.createElement("textarea");
+    reviewInput.id = "review-" + day;
+    reviewInput.placeholder = "What did I think about this movie?";
+    reviewInput.value = review.review || "";
+
+    const sceneLabel = document.createElement("label");
+    sceneLabel.textContent = "My favorite scene";
+
+    const sceneInput = document.createElement("textarea");
+    sceneInput.id = "scene-" + day;
+    sceneInput.placeholder = "Which scene will I remember?";
+    sceneInput.value = review.scene || "";
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "SAVE MY REVIEW";
+    saveButton.type = "button";
+    saveButton.addEventListener("click", () => saveReview(day));
+
+    const savedMessage = document.createElement("div");
+    savedMessage.className = "saved";
+    savedMessage.id = "saved-" + day;
+
+    card.append(
+      poster,
+      dayLabel,
+      heading,
+      watchedLabel,
+      status,
+      ratingLabel,
+      rating,
+      reviewLabel,
+      reviewInput,
+      sceneLabel,
+      sceneInput,
+      saveButton,
+      savedMessage
+    );
+
+    grid.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function saveReview(day) {
+  const data = {
+    status: document.getElementById("status-" + day).value,
+    rating: document.getElementById("rating-" + day).value,
+    review: document.getElementById("review-" + day).value,
+    scene: document.getElementById("scene-" + day).value
+  };
+
+  try {
+    localStorage.setItem(
+      "christmas-review-" + day,
+      JSON.stringify(data)
+    );
+
+    document.getElementById("saved-" + day).textContent =
+      "✓ Review saved in this browser!";
+
+    updateProgress();
+  } catch (error) {
+    document.getElementById("saved-" + day).textContent =
+      "Could not save. Please check your browser settings.";
+  }
+}
+
+function updateProgress() {
+  let watched = 0;
+
+  movies.forEach((movie, index) => {
+    const review = getReview(index + 1);
+
+    if (review.status === "watched") {
+      watched++;
+    }
+  });
+
+  document.getElementById("progress-text").textContent =
+    watched + " of 25 movies watched";
+
+  document.getElementById("progress-fill").style.width =
+    (watched / 25 * 100) + "%";
+}
+
+renderMovies();
+</script>
 
 </body>
 </html>
